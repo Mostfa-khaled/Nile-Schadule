@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Schedule Search</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container main-panel">
+        <header>
+            <h1>Course Manager</h1>
+            <p>Find your slots, check conflicts, and view your schedule.</p>
+            
+            <div class="segmented-control">
+                <button id="tabSearch" class="segment-btn active">Course Search</button>
+                <button id="tabSchedule" class="segment-btn">My Schedule</button>
+            </div>
+        </header>
+
+        <main id="searchView">
+            <div class="assistant-section">
+                <div class="toggle-group">
+                    <span class="toggle-label">Check Conflicts with "My Schedule"</span>
+                    <label class="switch">
+                        <input type="checkbox" id="analyzeToggle">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="search-filters-container">
+                <input type="text" id="searchInput" placeholder="Search by course code, name, or instructor..." autocomplete="off">
+                
+                <div class="filters">
+                    <select id="dayFilter">
+                        <option value="">All Days</option>
+                        <option value="saturday">Saturday</option>
+                        <option value="sunday">Sunday</option>
+                        <option value="monday">Monday</option>
+                        <option value="tuesday">Tuesday</option>
+                        <option value="wednesday">Wednesday</option>
+                        <option value="thursday">Thursday</option>
+                    </select>
+                    
+                    <select id="typeFilter">
+                        <option value="">All Types</option>
+                        <option value="lecture">Lecture</option>
+                        <option value="tutorial">Tutorial</option>
+                        <option value="lab">Lab</option>
+                    </select>
+
+                    <select id="statusFilter">
+                        <option value="">All Statuses</option>
+                        <option value="open">Open Only</option>
+                        <option value="closed">Closed Only</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table id="courseTable" class="hidden">
+                    <thead>
+                        <tr>
+                            <th>Recommendation</th>
+                            <th>Status</th>
+                            <th>Course</th>
+                            <th>Type</th>
+                            <th>Section</th>
+                            <th>Instructor</th>
+                            <th>Timing</th>
+                            <th>Location</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        </tbody>
+                </table>
+                <div id="emptyState" class="empty-state">
+                    Start typing or select a filter to reveal courses.
+                </div>
+            </div>
+        </main>
+
+      <main id="scheduleView" class="hidden">
+            <div class="upload-section">
+                <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                    <button id="uploadPhotoBtn" class="apple-btn">📄 Upload Schedule (Photo/PDF)</button>
+                    <button id="clearScheduleBtn" class="apple-btn" style="background-color: #c93429;">🗑️ Clear Schedule</button>
+                </div>
+                
+                <input type="file" id="photoInput" class="hidden" accept="image/*, application/pdf">
+                <p id="uploadStatus" class="upload-status">Upload a photo or PDF document of a schedule to let AI overwrite your current slots.</p>
+            </div>
+            <div class="table-container" style="margin-top: 20px;">
+                <table id="myScheduleTable">
+                    <thead>
+                        <tr>
+                            <th>Course</th>
+                            <th>Type</th>
+                            <th>Section</th>
+                            <th>Instructor</th>
+                            <th>Timing</th>
+                            <th>Location</th>
+                        </tr>
+                    </thead>
+                    <tbody id="myScheduleBody">
+                        </tbody>
+                </table>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 Mostafa Shehab. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <div id="courseModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" id="closeModalBtn">&times;</span>
+            <h2 id="modalCourseTitle">Course Name</h2>
+            <h3 id="modalCourseCode">Course Code</h3>
+            <div class="modal-body" id="modalCourseDetails">
+                </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

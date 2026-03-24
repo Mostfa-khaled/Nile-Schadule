@@ -1,0 +1,123 @@
+/* Typography and Base Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    background-color: #003049; 
+    color: #1d1d1f;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.main-panel {
+    background: #ffffff;
+    border: 1px solid #e5e5ea;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    border-radius: 24px;
+    padding: 40px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h1 { font-size: 32px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 8px; }
+p { font-size: 17px; color: #86868b; margin-bottom: 25px; }
+
+/* Segmented Control (Tabs) */
+.segmented-control {
+    display: inline-flex;
+    background: #e5e5ea;
+    padding: 4px;
+    border-radius: 12px;
+    gap: 4px;
+}
+
+.segment-btn {
+    background: transparent; border: none; padding: 10px 30px; font-size: 15px; font-weight: 600;
+    color: #86868b; border-radius: 8px; cursor: pointer; transition: all 0.2s ease;
+}
+
+.segment-btn:hover { color: #1d1d1f; }
+.segment-btn.active { background: #ffffff; color: #1d1d1f; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+
+/* Toggle Section */
+.assistant-section { margin-bottom: 25px; display: flex; justify-content: flex-end; }
+.toggle-group {
+    display: flex; align-items: center; gap: 12px; background: #fbfbfd;
+    padding: 10px 20px; border-radius: 16px; border: 1px solid #d2d2d7;
+}
+
+.toggle-label { font-size: 15px; font-weight: 600; color: #1d1d1f; }
+
+.switch { position: relative; display: inline-block; width: 50px; height: 30px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #e5e5ea; transition: .4s; border-radius: 34px; }
+.slider:before { position: absolute; content: ""; height: 22px; width: 22px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+input:checked + .slider { background-color: #34c759; }
+input:checked + .slider:before { transform: translateX(20px); }
+
+/* Search and Filters */
+.search-filters-container { margin-bottom: 30px; display: flex; flex-direction: column; gap: 15px; }
+#searchInput { width: 100%; padding: 18px 24px; font-size: 17px; background: #fbfbfd; border: 1px solid #d2d2d7; border-radius: 16px; outline: none; transition: all 0.3s ease; color: #1d1d1f; }
+#searchInput:focus { background: #ffffff; border-color: #007aff; box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.15); }
+.filters { display: flex; gap: 15px; flex-wrap: wrap; }
+.filters select { flex: 1; min-width: 150px; padding: 14px 16px; font-size: 15px; background: #fbfbfd; border: 1px solid #d2d2d7; border-radius: 12px; outline: none; }
+.filters select:focus { border-color: #007aff; }
+
+/* Table Design */
+.table-container { border-radius: 16px; overflow-x: auto; border: 1px solid #e5e5ea; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: 16px 20px; border-bottom: 1px solid #e5e5ea; }
+th { font-weight: 600; font-size: 13px; text-transform: uppercase; color: #86868b; background: #fbfbfd; }
+tr.clickable-row { cursor: pointer; transition: background 0.2s ease; }
+tr.clickable-row:hover td { background: #f2f2f7; }
+.course-code { font-weight: 600; color: #000; display: block; font-size: 15px; }
+.course-name { font-size: 13px; color: #86868b; }
+
+/* Badges */
+.badge { padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; display: inline-block; }
+.status-open { background-color: #e5f4eb; color: #248a3d; }
+.status-closed { background-color: #fceceb; color: #c93429; }
+.fits-badge { background-color: #e5f4eb; color: #248a3d; border: 1px solid rgba(36, 138, 61, 0.2); }
+.conflict-badge { background-color: #fceceb; color: #c93429; border: 1px solid rgba(201, 52, 41, 0.2); }
+.registered-badge { background-color: #e6f2ff; color: #007aff; border: 1px solid rgba(0, 122, 255, 0.2); }
+.empty-rec { color: #d2d2d7; }
+
+/* Upload Section */
+.upload-section { background: #fbfbfd; border: 1px dashed #d2d2d7; padding: 30px; border-radius: 16px; text-align: center; }
+.apple-btn { background: #007aff; color: white; padding: 12px 24px; border-radius: 12px; border: none; font-size: 15px; font-weight: 600; cursor: pointer; transition: background 0.2s, transform 0.1s; box-shadow: 0 4px 10px rgba(0, 122, 255, 0.2); }
+.apple-btn:hover { background: #005bb5; }
+.apple-btn:active { transform: scale(0.98); }
+.upload-status { margin-top: 15px; font-size: 14px; color: #86868b; font-weight: 500; }
+#apiKeyInput { padding: 12px; border-radius: 8px; border: 1px solid #d2d2d7; width: 260px; outline: none; font-size: 14px;}
+#apiKeyInput:focus { border-color: #007aff; }
+.api-link { font-size: 13px; color: #007aff; text-decoration: none; margin-left: 10px; font-weight: 500;}
+.api-link:hover { text-decoration: underline; }
+
+/* Utility & Empty State */
+.hidden { display: none !important; }
+.empty-state { text-align: center; padding: 60px 20px; color: #86868b; font-size: 17px; font-weight: 500; }
+
+/* Modal & Footer */
+footer { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid #e5e5ea; }
+footer p { font-size: 13px; color: #86868b; font-weight: 500; }
+.modal { position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 48, 73, 0.6); display: flex; align-items: center; justify-content: center; }
+.modal-content { background-color: #ffffff; padding: 30px; border-radius: 20px; width: 90%; max-width: 500px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3); position: relative; animation: slideIn 0.3s ease-out; }
+@keyframes slideIn { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.close-btn { position: absolute; top: 20px; right: 25px; color: #86868b; font-size: 28px; font-weight: bold; cursor: pointer; }
+.close-btn:hover { color: #1d1d1f; }
+.modal h2 { font-size: 24px; margin-bottom: 5px; color: #1d1d1f; }
+.modal h3 { font-size: 15px; color: #007aff; margin-bottom: 20px; }
+.modal-body p { font-size: 15px; color: #333; margin-bottom: 12px; line-height: 1.5; }
